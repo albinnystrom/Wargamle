@@ -2,13 +2,12 @@ import { getDateSeed, randInt } from "./randomgen.js";
 import { sharedObjects } from "../shared/squareSharedObjects.js";
 import { parseGuess } from "./formatting.js";
 import { compareVals } from "./closeness.js";
-import { closenessSets } from "./constants.js";
+import { closenessSets, getSelectedDate } from "./constants.js";
 compareVals;
 
 /* -------------------- Date / Mode -------------------- */
 
-const saved = localStorage.getItem("wgrdle_selected_date");
-const date = saved ? new Date(saved) : new Date();
+const date = getSelectedDate();
 
 /* -------------------- RNG -------------------- */
 
@@ -305,7 +304,9 @@ export function getCats(cats, requiredUnit = null) {
         }
 
         if (picks.length === 6) return picks;
-        throw new Error("Unable to generate categories containing required unit");
+        throw new Error(
+            "Unable to generate categories containing required unit",
+        );
     }
 
     for (let restart = 0; restart < MAX_RESTARTS; restart++) {

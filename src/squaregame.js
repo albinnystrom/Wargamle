@@ -9,7 +9,7 @@ import { initializeSearchBox } from "./components/searchbox.js";
 import { pickTarget } from "./utils/randomgen.js";
 import { initializeDatePicker } from "./components/datePicker.js";
 import { initializeTable } from "./components/resultTable.js";
-import { isNavalDate } from "./utils/constants.js";
+import { getSelectedDate, isNavalDate } from "./utils/constants.js";
 import { getCats } from "./utils/cats.js";
 import { populateGrid } from "./components/grid.js";
 import { filterUnits } from "./utils/filter.js";
@@ -32,8 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const savedState = localStorage.getItem("wgrdle_toggle_state");
     toggle.checked = savedState !== "off";
 
-    const saved = localStorage.getItem("wgrdle_selected_date");
-    const date = saved ? new Date(saved) : new Date();
+    const date = getSelectedDate();
     const leopardDay = date.getMonth() === 11 && date.getDate() === 24;
     sharedObjects.repeatGuessName = leopardDay ? "Leopard 2" : null;
 

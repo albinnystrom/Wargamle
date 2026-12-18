@@ -4,7 +4,7 @@ import {
     parseISO,
     differenceInYears,
 } from "https://cdn.jsdelivr.net/npm/date-fns@3.6.0/+esm";
-import { firstTarget, firstDate } from "./constants.js";
+import { firstTarget, firstDate, getSelectedDate } from "./constants.js";
 import { sharedObjects } from "../shared/wargamleSharedObjects.js";
 
 export function randInt(seed, max) {
@@ -34,8 +34,7 @@ export function pickTarget(units) {
     let date;
 
     if (dailyMode) {
-        const saved = localStorage.getItem("wgrdle_selected_date");
-        date = saved ? new Date(saved) : new Date();
+        date = getSelectedDate();
 
         // Christmas easter egg: on Dec 24 == Leopard 2. It was gonna be halfway into 2027
         // before Leopard 2 came up naturally - so here's a little gift for Razzman :-)

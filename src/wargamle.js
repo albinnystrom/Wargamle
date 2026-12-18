@@ -9,7 +9,7 @@ import { initializeSearchBox } from "./components/searchbox.js";
 import { pickTarget } from "./utils/randomgen.js";
 import { initializeDatePicker } from "./components/datePicker.js";
 import { initializeTable } from "./components/resultTable.js";
-import { isNavalDate } from "./utils/constants.js";
+import { getSelectedDate, isNavalDate } from "./utils/constants.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     const popup = document.getElementById("popup");
@@ -26,8 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const savedState = localStorage.getItem("wgrdle_toggle_state");
     toggle.checked = savedState !== "off";
 
-    const saved = localStorage.getItem("wgrdle_selected_date");
-    const date = saved ? new Date(saved) : new Date();
+    const date = getSelectedDate();
     sharedObjects.christmas = date.getMonth() == 11 && date.getDate() == 24;
     sharedObjects.naval = isNavalDate();
     const jsonUrl = sharedObjects.naval

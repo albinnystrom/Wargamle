@@ -165,8 +165,6 @@ export function initializeSearch() {
             infoBox.textContent = `Correct! The unit is ${sharedObjects.targetUnit.name}`;
 
             //Christmas logic
-            const saved = localStorage.getItem("wgrdle_selected_date");
-            const date = saved ? new Date(saved) : new Date();
             if (sharedObjects.christmas) {
                 infoBox.textContent = `I hope you are happy with your present! Merry Christmas! ٩( ๑╹ ꇴ╹)۶`;
             }

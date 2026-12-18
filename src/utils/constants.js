@@ -9,9 +9,18 @@ export function closenessSets() {
     return isNavalDate() ? navalClosenessSets : standardClosenessSets;
 }
 
-export function isNavalDate() {
+export function getSelectedDate() {
     const saved = localStorage.getItem("wgrdle_selected_date");
-    const date = saved ? new Date(saved) : new Date();
+    if (!saved) return new Date();
+
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(saved);
+    if (!match) return new Date(saved);
+
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+}
+
+export function isNavalDate() {
+    const date = getSelectedDate();
     return date.getMonth() == 11 && date.getDate() == 25;
 }
 
