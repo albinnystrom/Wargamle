@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const infoBox = document.getElementById("infoBox");
                 infoBox.className = "success-box";
                 infoBox.style.whiteSpace = "pre-line";
-                infoBox.textContent = `Christmas day is naval day, as is tradition 	٩(^‿^)۶ \nHint: Last column doesn't float very well.`;
+                infoBox.textContent = `Christmas day is naval day, as is tradition 	٩(^‿^)۶`;
                 infoBox.style.display = "block";
                 document.body.style.backgroundImage =
                     "url('images/navalbackground.webp')";
@@ -84,14 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
                           )
                         : null;
                     sharedObjects.cats = getCats(data, leopard2);
-                    if (leopardDay) {
-                        if (leopard2) {
-                            sharedObjects.correctUnits = Array.from(
-                                { length: 9 },
-                                () => [leopard2],
-                            );
-                        }
-                    }
                 })
                 .then(() => {
                     populateGrid();

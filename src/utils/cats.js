@@ -235,7 +235,6 @@ function isSolvable(picks) {
     // Order cells by fewest candidates (massive speedup)
     cells.sort((a, b) => a.length - b.length);
 
-    // Backtracking search
     const used = new Set();
 
     function dfs(i) {
@@ -273,12 +272,40 @@ function countHeloCells(picks) {
     return count;
 }
 
+function simplifyUnionsWithoutCellAnswers(picks, correctUnits) {
+    for (let i = 0; i < picks.length; i++) {
+        const category = picks[i];
+        if (category.op !== "union") continue;
+        if (category.stat === "coalition" || category.stat === "tab") continue;
+
+        const squareIndices =
+            i < 3
+                ? [i, i + 3, i + 6]
+                : [(i - 3) * 3, (i - 3) * 3 + 1, (i - 3) * 3 + 2];
+        const hasFirst = squareIndices.some((square) =>
+            correctUnits[square].some(
+                (unit) => parseGuess(unit[category.stat]) === category.first,
+            ),
+        );
+        const hasSecond = squareIndices.some((square) =>
+            correctUnits[square].some(
+                (unit) => parseGuess(unit[category.stat]) === category.second,
+            ),
+        );
+
+        if (!hasFirst && hasSecond) {
+            category.toString = () => `${category.stat} = ${category.second}`;
+        } else if (hasFirst && !hasSecond) {
+            category.toString = () => `${category.stat} = ${category.first}`;
+        }
+    }
+}
+
 export function getCats(cats, requiredUnit = null) {
     const dailyMode = document.getElementById("dailyToggle").checked;
 
-    const navalOffset = 2222;
     const baseSeed = sharedObjects.naval
-        ? getDateSeed(date) + navalOffset
+        ? getDateSeed(date) + 1
         : getDateSeed(date);
     const rng = createRNG(baseSeed, dailyMode);
 
@@ -303,7 +330,13 @@ export function getCats(cats, requiredUnit = null) {
             }
         }
 
-        if (picks.length === 6) return picks;
+        if (picks.length === 6) {
+            sharedObjects.correctUnits = Array.from({ length: 9 }, () => [
+                requiredUnit,
+            ]);
+            simplifyUnionsWithoutCellAnswers(picks, sharedObjects.correctUnits);
+            return picks;
+        }
         throw new Error(
             "Unable to generate categories containing required unit",
         );
@@ -424,67 +457,7 @@ export function getCats(cats, requiredUnit = null) {
                         picks[col].units.includes(u),
                 );
             }
-
-            // Check for unnecessary ORs
-            for (let i = 0; i < 6; i++) {
-                const p = picks[i];
-                if (p.op != "union") continue;
-                if (p.stat === "coalition" || p.stat === "tab") continue;
-
-                const fst = sharedObjects.units.filter(
-                    (u) => u[p.stat] === p.first,
-                );
-                const snd = sharedObjects.units.filter(
-                    (u) => u[p.stat] === p.second,
-                );
-
-                if (fst.length === 0) {
-                    p.toString = () => `${p.stat} = ${p.second}`;
-                    continue;
-                } else if (snd.length === 0) {
-                    p.toString = () => `${p.stat} = ${p.first}`;
-                }
-            }
-
-            // Populate correctUnits
-            for (let i = 0; i < 9; i++) {
-                const row = Math.floor(i / 3);
-                const col = i % 3;
-                sharedObjects.correctUnits[i] = sharedObjects.units.filter(
-                    (u) =>
-                        picks[row + 3].units.includes(u) &&
-                        picks[col].units.includes(u),
-                );
-                    continue;
-                }
-
-                let squares = [];
-                if (i < 3) {
-                    squares = [0 + (i % 3), 3 + (i % 3), 6 + (i % 3)];
-                } else {
-                    squares = [
-                        0 + (i % 3) * 3,
-                        1 + (i % 3) * 3,
-                        2 + (i % 3) * 3,
-                    ];
-                }
-                const no_fst = !squares.some((s) =>
-                    sharedObjects.correctUnits[s].some(
-                        (u) => u[p.stat] === p.first,
-                    ),
-                );
-                const no_snd = !squares.some((s) =>
-                    sharedObjects.correctUnits[s].some(
-                        (u) => u[p.stat] === p.second,
-                    ),
-                );
-
-                if (no_fst) {
-                    p.toString = () => `${p.stat} = ${p.second}`;
-                } else if (no_snd) {
-                    p.toString = () => `${p.stat} = ${p.first}`;
-                }
-            }
+            simplifyUnionsWithoutCellAnswers(picks, sharedObjects.correctUnits);
             debugOutput(picks);
             return picks;
         }
