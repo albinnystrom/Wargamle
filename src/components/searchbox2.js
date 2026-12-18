@@ -82,6 +82,18 @@ function updateDrowndown(units, input, autoCompL) {
     });
 }
 
+function getSearchUnits() {
+    const units = filterUnits(sharedObjects.units);
+    if (!sharedObjects.repeatGuessName) return units;
+
+    const repeatUnit = sharedObjects.units.find(
+        (unit) => unit.name === sharedObjects.repeatGuessName,
+    );
+    if (!repeatUnit) return units;
+
+    return [...Array.from({ length: 99 }, () => repeatUnit)];
+}
+
 export function endGame() {
     const infoBox = document.getElementById("infoBox");
     if (sharedObjects.correctGuesses === 9) {
@@ -224,7 +236,7 @@ export function initializeSearchBox(input) {
 
     input.addEventListener("click", () => {
         autoCompL.classList.add("hidden");
-        updateDrowndown(filterUnits(sharedObjects.units), input, autoCompL);
+        updateDrowndown(getSearchUnits(), input, autoCompL);
     });
 
     input.addEventListener("input", () => {
@@ -232,7 +244,7 @@ export function initializeSearchBox(input) {
         autoCompL.innerHTML = "";
         sharedObjects.highlightedIndex = -1;
 
-        const filteredUnits = filterUnits(sharedObjects.units);
+        const filteredUnits = getSearchUnits();
         updateDrowndown(
             filteredUnits
                 .map((u) => ({

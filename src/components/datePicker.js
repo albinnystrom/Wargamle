@@ -5,7 +5,7 @@ export function initializeDatePicker() {
     picker.setAttribute("max", today);
     const savedDate = localStorage.getItem("wgrdle_selected_date");
 
-    if (savedDate && savedDate <= today) {
+    if (savedDate) {
         picker.value = savedDate;
     } else {
         picker.value = today;
