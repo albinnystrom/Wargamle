@@ -8,5 +8,6 @@ export const sharedObjects = {
     correctGuesses: 0,
     totalGuesses: 0,
     guessedUnits: [],
+    repeatGuessName: null,
     wrongGuesses: [[], [], [], [], [], [], [], [], []],
 };

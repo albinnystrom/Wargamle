@@ -56,7 +56,7 @@ function updateDrowndown(units, input, autoCompL) {
             sharedObjects.totalGuesses++;
             if (
                 sharedObjects.correctUnits[idx].find(
-                    (u) => u.name === match.name && u.country === match.country
+                    (u) => u.name === match.name && u.country === match.country,
                 )
             ) {
                 newdiv.classList.add("match");
@@ -84,7 +84,6 @@ function updateDrowndown(units, input, autoCompL) {
 
 export function endGame() {
     const infoBox = document.getElementById("infoBox");
-
     if (sharedObjects.correctGuesses === 9) {
         infoBox.className = "success-box";
         infoBox.textContent = `Well done! 9/9 units guessed in ${sharedObjects.totalGuesses} guesses!`;
@@ -92,6 +91,9 @@ export function endGame() {
         infoBox.className = "neutral-box";
         infoBox.color = "#edeae2";
         infoBox.textContent = `Nice try! ${sharedObjects.correctGuesses}/9 units guessed in ${sharedObjects.totalGuesses} guesses!`;
+    }
+    if (sharedObjects.repeatGuessName) {
+        infoBox.textContent = `That's a lot of Leopards`;
     }
     infoBox.style.display = "block";
     const square = document.getElementById("gameSquare");
@@ -112,7 +114,7 @@ export function endGame() {
         sharedObjects.correctUnits[key].forEach((match) => {
             const div = document.createElement("li");
             const country = sharedObjects.units.find(
-                (u) => u.name === match.name && u.country === match.country
+                (u) => u.name === match.name && u.country === match.country,
             ).country;
             const flagImg = document.createElement("img");
             const countryFile = country.toLowerCase().replace(/\s+/g, "_");
@@ -130,7 +132,7 @@ export function endGame() {
                 div.classList.add("match");
             } else if (
                 sharedObjects.wrongGuesses[key].find(
-                    (u) => u.name === match.name && u.country === match.country
+                    (u) => u.name === match.name && u.country === match.country,
                 )
             ) {
                 div.classList.add("fail");
@@ -163,7 +165,7 @@ export function initializeSearchBox(input) {
             updateHighlight(
                 items,
                 sharedObjects.highlightedIndex,
-                sharedObjects.selectedUnit
+                sharedObjects.selectedUnit,
             );
         }
 
@@ -176,7 +178,7 @@ export function initializeSearchBox(input) {
             updateHighlight(
                 items,
                 sharedObjects.highlightedIndex,
-                sharedObjects.selectedUnit
+                sharedObjects.selectedUnit,
             );
         }
 
@@ -195,7 +197,8 @@ export function initializeSearchBox(input) {
                 if (
                     sharedObjects.correctUnits[idx].find(
                         (u) =>
-                            u.name === match.name && u.country === match.country
+                            u.name === match.name &&
+                            u.country === match.country,
                     )
                 ) {
                     newdiv.classList.add("match");
@@ -240,7 +243,7 @@ export function initializeSearchBox(input) {
                 .sort((a, b) => b.score - a.score)
                 .map((entry) => entry.unit),
             input,
-            autoCompL
+            autoCompL,
         );
     });
     document.addEventListener("click", (e) => {

@@ -28,7 +28,7 @@ function isSubset(arrA, arrB, areEqual) {
 
 function keyFilter(key, units) {
     const td = Array.from(
-        document.getElementById("resultsTable").querySelector("tr").children
+        document.getElementById("resultsTable").querySelector("tr").children,
     ).filter((c) => c.dataset.key == key)[0];
 
     if (key == "country") {
@@ -45,7 +45,7 @@ function keyFilter(key, units) {
             return units.filter(
                 (u) =>
                     possibleCountries.includes(u.country) &&
-                    !guessedCountries.includes(u.country)
+                    !guessedCountries.includes(u.country),
             );
         }
 
@@ -57,7 +57,7 @@ function keyFilter(key, units) {
         return units.filter(
             (u) =>
                 !notCoalsCountries.includes(u.country) &&
-                !guessedCountries.includes(u.country)
+                !guessedCountries.includes(u.country),
         );
     }
 
@@ -74,8 +74,8 @@ function keyFilter(key, units) {
                 isSubset(
                     td.textContent.split(", "),
                     abbreviateCategories(u.categories).split(", "),
-                    true
-                )
+                    true,
+                ),
             );
         }
         if (td.classList.contains("close")) {
@@ -83,8 +83,8 @@ function keyFilter(key, units) {
                 isSubset(
                     td.textContent.split(", "),
                     abbreviateCategories(u.categories).split(", "),
-                    false
-                )
+                    false,
+                ),
             );
         }
         return units;
@@ -111,7 +111,7 @@ function keyFilter(key, units) {
                 ? set.indexOf(summaryVals[key][1])
                 : 1000;
         return units.filter(
-            (u) => set.indexOf(u[key]) >= lwr && set.indexOf(u[key]) <= upr
+            (u) => set.indexOf(u[key]) >= lwr && set.indexOf(u[key]) <= upr,
         );
     }
 
@@ -124,7 +124,7 @@ function keyFilter(key, units) {
         const upr =
             summaryVals[key][1] != "?" ? Number(summaryVals[key][1]) : 10000;
         return units.filter(
-            (u) => Number(u[key]) >= lwr && Number(u[key]) <= upr
+            (u) => Number(u[key]) >= lwr && Number(u[key]) <= upr,
         );
     }
     return units;
@@ -142,10 +142,11 @@ export function filterUnits(units) {
     }
     units = units.filter(
         (u) =>
+            u.name === sharedObjects.repeatGuessName ||
             !(
                 sharedObjects.guessedUnits.includes(u.name) &&
                 sharedObjects.guessedUnits.includes(u.country)
-            )
+            ),
     );
     return units;
 }

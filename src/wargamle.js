@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const saved = localStorage.getItem("wgrdle_selected_date");
     const date = saved ? new Date(saved) : new Date();
+    sharedObjects.christmas = date.getMonth() == 11 && date.getDate() == 24;
     sharedObjects.naval = isNavalDate();
     const jsonUrl = sharedObjects.naval
         ? "data/navalunits.json"

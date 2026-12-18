@@ -188,11 +188,13 @@ class Category {
 
 /* -------------------- Constraints -------------------- */
 
+const xmas = date.getMonth() === 11 && date.getDate() == 24;
+
 const MIN_UNITS = 1;
 // const COL_MIN = 4;
 // const COL_MAX = 15;
-const MAX_ROW_SIMILARITY = 0.8;
-const MAX_COL_SIMILARITY = 0.8;
+const MAX_ROW_SIMILARITY = xmas ? 1.0 : 0.8;
+const MAX_COL_SIMILARITY = xmas ? 1.0 : 0.8;
 
 /* -------------------- Generator -------------------- */
 
@@ -272,14 +274,39 @@ function countHeloCells(picks) {
     return count;
 }
 
-export function getCats(cats) {
+export function getCats(cats, requiredUnit = null) {
     const dailyMode = document.getElementById("dailyToggle").checked;
 
-    const baseSeed = getDateSeed(date);
+    const navalOffset = 2222;
+    const baseSeed = sharedObjects.naval
+        ? getDateSeed(date) + navalOffset
+        : getDateSeed(date);
     const rng = createRNG(baseSeed, dailyMode);
 
     const MAX_RESTARTS = 500;
     const MAX_TRIES_PER_SLOT = 500;
+
+    if (requiredUnit) {
+        const picks = [];
+        const usedNames = new Set();
+
+        for (let slot = 0; slot < 6; slot++) {
+            for (let tries = 0; tries < MAX_TRIES_PER_SLOT; tries++) {
+                const json = cats[rng(cats.length)];
+                if (usedNames.has(json.name)) continue;
+
+                const cat = new Category(json, rng);
+                if (!cat.unitSet.has(requiredUnit)) continue;
+
+                picks.push(cat);
+                usedNames.add(cat.name);
+                break;
+            }
+        }
+
+        if (picks.length === 6) return picks;
+        throw new Error("Unable to generate categories containing required unit");
+    }
 
     for (let restart = 0; restart < MAX_RESTARTS; restart++) {
         const picks = [];
@@ -415,6 +442,18 @@ export function getCats(cats) {
                     continue;
                 } else if (snd.length === 0) {
                     p.toString = () => `${p.stat} = ${p.first}`;
+                }
+            }
+
+            // Populate correctUnits
+            for (let i = 0; i < 9; i++) {
+                const row = Math.floor(i / 3);
+                const col = i % 3;
+                sharedObjects.correctUnits[i] = sharedObjects.units.filter(
+                    (u) =>
+                        picks[row + 3].units.includes(u) &&
+                        picks[col].units.includes(u),
+                );
                     continue;
                 }
 

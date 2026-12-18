@@ -15,8 +15,8 @@ export function getDateSeed(date) {
     return Number(
         `${date.getFullYear()}${String(date.getMonth() + 1).padStart(
             2,
-            "0"
-        )}${String(date.getDate()).padStart(2, "0")}`
+            "0",
+        )}${String(date.getDate()).padStart(2, "0")}`,
     );
 }
 
@@ -42,23 +42,21 @@ export function pickTarget(units) {
         if (date.getMonth() === 11 && date.getDate() == 24) {
             const infoBox = document.getElementById("infoBox");
             infoBox.className = "success-box";
-            infoBox.textContent = `	༼ つ ◕_◕ ༽つ GIVE NAVAL GAME ༼ つ ◕_◕ ༽つ`;
+            infoBox.textContent = `What could todays unit be?	ψ(｀∇´)ψ`;
             infoBox.style.display = "block";
             document.body.style.backgroundImage =
                 "url('images/navalbackground.webp')";
-            return units.find((unit) => unit.name === "Leopard 2");
+            return units.find((unit) => unit.name === "LVTP-7A1");
         }
 
         if (sharedObjects.naval) {
             const infoBox = document.getElementById("infoBox");
             infoBox.className = "success-box";
-            infoBox.textContent = `Yesterday was a joke.
-Today the boats are real
-(◕‿◕✿)`;
+            infoBox.textContent = `Christmas day is naval day, as is tradition (◕‿◕✿)`;
             infoBox.style.display = "block";
             document.body.style.backgroundImage =
                 "url('images/navalbackground.webp')";
-            return units.find((unit) => unit.name === "PO-HANG");
+            return units.find((unit) => unit.name === "Oliver Hazard Perry");
         }
         // Use old system if before cut-off date
         if (isBefore(date, firstDate)) {
@@ -99,7 +97,7 @@ function getUnitFromDate(units, date, previousTargets, store) {
             Object.entries(previousTargets).filter(([key]) => {
                 const keyDate = parseISO(key);
                 return differenceInYears(date, keyDate) < 1;
-            })
+            }),
         );
     }
 
@@ -110,7 +108,7 @@ function getUnitFromDate(units, date, previousTargets, store) {
     let loop = 0;
     while (
         Object.values(previousTargets).some(
-            (entry) => entry.name === unit.name && entry.date != dateStr
+            (entry) => entry.name === unit.name && entry.date != dateStr,
         ) &&
         loop < 10
     ) {

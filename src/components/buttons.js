@@ -42,7 +42,7 @@ function getTooltip(key, guessVal, guessUnit, targetUnit) {
 
     if (key === "country") {
         const common = (guessUnit.coalition || []).filter((c) =>
-            (targetUnit.coalition || []).includes(c)
+            (targetUnit.coalition || []).includes(c),
         );
         return `Both belong to coalition: ${common.join(", ")}`;
     }
@@ -61,7 +61,7 @@ export function initializeSearch() {
             unit = sharedObjects.selectedUnit;
         } else {
             unit = sharedObjects.units.find(
-                (u) => u && u.name && u.name.toLowerCase() === query
+                (u) => u && u.name && u.name.toLowerCase() === query,
             );
         }
 
@@ -94,7 +94,7 @@ export function initializeSearch() {
                 const normalize = (arr) =>
                     [
                         ...new Set(
-                            (arr || []).map((s) => s.trim().toLowerCase())
+                            (arr || []).map((s) => s.trim().toLowerCase()),
                         ),
                     ].sort();
                 const normGuess = normalize(guessVal);
@@ -117,7 +117,7 @@ export function initializeSearch() {
                     guessVal,
                     targetVal,
                     flatUnit,
-                    sharedObjects.flatTarget
+                    sharedObjects.flatTarget,
                 )
             ) {
                 td.classList.add("close", "tooltip");
@@ -127,8 +127,8 @@ export function initializeSearch() {
                         key,
                         guessVal,
                         flatUnit,
-                        sharedObjects.flatTarget
-                    )
+                        sharedObjects.flatTarget,
+                    ),
                 );
 
                 if (!summaryRow.classList.contains("match")) {
@@ -156,7 +156,7 @@ export function initializeSearch() {
         table.insertBefore(row, header.nextSibling.nextSibling);
 
         const allMatch = [...row.children].every((td) =>
-            td.classList.contains("match")
+            td.classList.contains("match"),
         );
 
         if (allMatch) {
@@ -167,8 +167,8 @@ export function initializeSearch() {
             //Christmas logic
             const saved = localStorage.getItem("wgrdle_selected_date");
             const date = saved ? new Date(saved) : new Date();
-            if (date.getMonth() == 11 && date.getDate() == 24) {
-                infoBox.textContent = `Correct! The unit is ${sharedObjects.targetUnit.name}. Merry Christmas :)`;
+            if (sharedObjects.christmas) {
+                infoBox.textContent = `I hope you are happy with your present! Merry Christmas! ٩( ๑╹ ꇴ╹)۶`;
             }
 
             infoBox.style.display = "block";
